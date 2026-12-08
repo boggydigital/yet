@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/boggydigital/busan"
 	"github.com/boggydigital/camino"
 	"github.com/boggydigital/yet/data"
 	"github.com/boggydigital/yet_urls/youtube_urls"
@@ -27,8 +26,8 @@ func RelLocalVideoFilename(channel, title, videoId string) string {
 
 	// channel, video titles might contain characters that would be problematic for
 	// modern operating system filesystems - removing those
-	channel = busan.Sanitize(channel)
-	title = busan.Sanitize(title)
+	channel = camino.Sanitize(channel)
+	title = camino.Sanitize(title)
 
 	fn := videoId
 	if title != "" {

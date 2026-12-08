@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/boggydigital/busan"
 	"github.com/boggydigital/camino"
 	"github.com/boggydigital/nod"
 	"github.com/boggydigital/redux"
@@ -90,7 +89,7 @@ func CleanupEndedVideos(now bool, rdx redux.Writeable) error {
 
 		// checking and removing empty directories
 		if channelTitle, ok := rdx.GetLastVal(data.VideoOwnerChannelNameProperty, videoId); ok && channelTitle != "" {
-			channelTitle = busan.Sanitize(channelTitle)
+			channelTitle = camino.Sanitize(channelTitle)
 			absDirName := filepath.Join(absVideosDir, channelTitle)
 			if ok, err := directoryIsEmpty(absDirName); ok && err == nil {
 				if err := os.Remove(absDirName); err != nil {
